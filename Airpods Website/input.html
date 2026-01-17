@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirPods Website</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #222;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      background: #fff;
+      padding: 15px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #007bff;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .search-box input {
+      padding: 7px 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      padding: 5% 7%;
+      background: #f8faff;
+      align-items: center;
+    }
+
+    .hero-text {
+      width: 50%;
+    }
+
+    .hero-text h1 {
+      font-size: 35px;
+      color: #1459e8;
+      margin-bottom: 15px;
+    }
+
+    .hero-text p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .btn-blue, .btn-outline {
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn-blue {
+      background: #1459e8;
+      color: #fff;
+    }
+
+    .btn-outline {
+      border: 2px solid #1459e8;
+      color: #1459e8;
+      background: none;
+    }
+
+    .hero-img img {
+      width: 330px;
+    }
+
+    /* Why Choose Us */
+    .why-section {
+      text-align: center;
+      padding: 50px 7%;
+    }
+
+    .why-grid {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 40px;
+    }
+
+    .why-box {
+      width: 22%;
+    }
+
+    .why-box img {
+      width: 80px;
+      margin-bottom: 10px;
+    }
+
+    .why-box p {
+      font-weight: 600;
+      color: #444;
+    }
+
+    /* Popular Products */
+    .products {
+      padding: 50px 7%;
+      text-align: center;
+    }
+
+    .product-grid {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .product-card {
+      width: 30%;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+      background: #fff;
+    }
+
+    .product-card img {
+      width: 140px;
+      display: block;
+      margin: auto;
+    }
+
+    .price {
+      font-size: 20px;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .btn-buy {
+      background: #1459e8;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* Offer Section */
+    .offer {
+      text-align: center;
+      background: #eef8ed;
+      padding: 40px 7%;
+    }
+
+    .offer h2 {
+      color: #1aa21a;
+    }
+
+    /* FAQ */
+    .faq {
+      padding: 50px 7%;
+    }
+
+    .faq-box {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .faq-box p {
+      margin-top: 10px;
+      display: none;
+      color: #444;
+    }
+
+    /* Footer */
+    footer {
+      background: #135ddf;
+      color: #fff;
+      padding: 40px 7%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Airmow</div>
+
+    <nav>
+      <ul>
+        <li><a href="input.html">Home</a></li>
+        <li><a href="Products.html">Products</a></li>
+        <li><a href="Gallery.html">Gallery</a></li>
+        <li><a href="Blogs.html">Blogs</a></li>
+        <li><a href="ContactUs.html">Contact us</a></li>
+        <li><a href="About us.html">About us</a></li>
+      </ul>
+    </nav>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search" />
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Magic like you’ve never heard</h1>
+      <p>
+        AirPods deliver an effortless wireless experience, rich high-quality sound, 
+        and magical setup – all in a lightweight, in-ear design.
+      </p>
+
+      <a class="btn-blue">Explore now</a>
+      <a class="btn-outline">Enquiry</a>
+    </div>
+
+    <div class="hero-img">
+      <img src="image 76.jpg" />
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE -->
+  <section class="why-section">
+    <h2>Why Choose Us</h2>
+
+    <div class="why-grid">
+      <div class="why-box">
+        <img src="image 68.jpg" />
+        <p>High Quality Products</p>
+      </div>
+
+      <div class="why-box">
+        <img src="image 69.jpg" />
+        <p>Trusted Platform</p>
+      </div>
+
+      <div class="why-box">
+        <img src="image 70.jpg" />
+        <p>Fast & Reliable Delivery</p>
+      </div>
+
+      <div class="why-box">
+        <img src="image 71.jpg" />
+        <p>Easy & Secure Payments</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR PRODUCTS -->
+  <section class="products">
+    <h2>Popular Collections</h2>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <h4>Airpod Pro</h4>
+        <img src="image 72.jpg" />
+        <p class="price">$29</p>+
+       <a href="Check out.html" ><a class="btn-buy">Buy Now</a></a>
+      </div>
+
+      <div class="product-card">
+        <h4>Airpod Max</h4>
+        <img src="image 88.jpg" />
+        <p class="price">$35</p>
+        <a class="btn-buy">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <h4>Airpod 3rd Gen</h4>
+        <img src="image 74.jpg" />
+        <p class="price">$43</p>
+        <a class="btn-buy">Buy Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section class="offer">
+    <h2>Special offer & discounts</h2><br>
+    <h2>25% The Big Offer Arrival Coming Soon</h2><br>
+    <p>
+      Grab your exclusive deals on our Airdrop platform today! Enjoy massive discounts exciting rewards
+      and secure transactions — all designed to give you the best value.Don"t miss out on this golden chance to save big while experiencing fast, easy,and reliable service.
+    </p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="faq-box">
+      <h3>1. What is an Airdrop?</h3>
+      <p>An airdrop is a promotional event where free tokens or rewards are offered to users as part of a project"s marketing or growth strategy.</p>
+    </div>
+
+    <div class="faq-box">
+      <h3>2. How can I participate?</h3>
+      <p>You just need to register on our website and follow the instructions.</p>
+    </div>
+
+    <div class="faq-box">
+      <h3>3. How long does delivery take?</h3>
+      <p>Delivery usually takes 3–7 business days depending on your location.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <p>Customer service</p>
+      <a>My Account</a>
+      <a>FAQ</a>
+      <a>Return</a>
+    </div>
+
+    <div>
+      <p>Company</p>
+      <a>About us</a>
+      <a>Blogs</a>
+      <a>Contact us</a>
+    </div>
+
+    <div>
+      <p>Our information</p>
+      <a>Privacy</a>
+      <a>Terms & Condition</a>
+      <a>Feedback</a>
+    </div>
+
+    <div>
+      <p>Mobile: 123-456-789</p>
+      <p>Email: Airmow@gmail.com</p>
+      <p>Address: 12, North city-001</p>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ Toggle
+    document.querySelectorAll(".faq-box").forEach((box) => {
+      box.addEventListener("click", () => {
+        let p = box.querySelector("p");
+        p.style.display = p.style.display === "block" ? "none" : "block";
+      });
+    });
+  </script>
+</body>
+</html>

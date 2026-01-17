@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracking  order</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+body{
+    background:#fff;
+}
+nav{
+    width:100%;
+    padding:18px 40px;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+}
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+nav a{
+    text-decoration:none;
+    color:#000;
+    font-size:15px;
+}
+nav .icons{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.search-box{
+    width:230px;
+    border:1px solid #ccc;
+    padding:6px 10px;
+    border-radius:4px;
+}
+.container{
+    width:85%;
+    margin:auto;
+    margin-top:20px;
+}
+
+/* Order Summary Top Box */
+.order-info{
+    border:1px solid #d9d9d9;
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.order-info div{
+    line-height:22px;
+}
+.btn-download{
+    background:#1178F2;
+    border:none;
+    padding:10px 20px;
+    color:white;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+/* Product Row */
+.product-box{
+    border:1px solid #dcdcdc;
+    margin-top:20px;
+    display:flex;
+    padding:20px;
+    align-items:center;
+    gap:25px;
+}
+.product-box img{
+    width:110px;
+}
+.product-box .details{
+    flex:1;
+    font-size:16px;
+    line-height:26px;
+}
+.price{
+    font-weight:bold;
+    color:#00b34a;
+}
+
+/* Amount Section */
+.amount-line{
+    width:100%;
+    background:#1E8FFF;
+    color:#fff;
+    margin-top:10px;
+    padding:12px 22px;
+    font-size:16px;
+}
+.total{
+    font-size:20px;
+    text-align:right;
+    padding-top:12px;
+    font-weight:bold;
+    color:#00b34a;
+}
+
+/* Track Button */
+.track-btn{
+    margin:25px auto;
+    display:block;
+    background:#1178F2;
+    border:none;
+    padding:12px 35px;
+    color:white;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* Footer */
+footer{
+    background:#1E8FFF;
+    margin-top:40px;
+    padding:40px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    color:white;
+}
+footer .column{
+    line-height:30px;
+}
+footer .logo img{
+    width:100px;
+}
+footer .social{
+    display:flex;
+    gap:12px;
+    margin-top:10px;
+}
+footer .end{
+    width:100%;
+    text-align:center;
+    margin-top:25px;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div style="display:flex;align-items:center;gap:10px;">
+        <img src="image 66.jpg" width="60">
+        <h2>Airnew</h2>
+    </div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Blogs</a></li>
+        <li><a href="#">Contact us</a></li>
+        <li><a href="#">About us</a></li>
+    </ul>
+
+    <div class="icons">
+        <input type="text" placeholder="Search" class="search-box"><br>
+        <img src="https://i.postimg.cc/3J33JLqk/user.png" width="30">
+        <img src="https://i.postimg.cc/fTmkR0vZ/heart.png" width="24">
+        <img src="https://i.postimg.cc/bNYbpsxB/cart.png" width="26">
+    </div>
+</nav>
+
+
+<div class="container">
+
+    <!-- Order Info -->
+    <div class="order-info">
+        <div>
+            <strong>Order ID</strong><br> #SJKD456FH
+        </div>
+        <div>
+            <strong>Payment Method</strong><br> G-PAY
+        </div>
+        <div>
+            <strong>Transaction ID</strong><br> TF59DHJK
+        </div>
+        <div>
+            <strong>Estimate Delivery Date</strong><br> 28 June 2025
+        </div>
+        <button class="btn-download" onclick="downloadInvoice()">Download Invoice</button>
+    </div>
+
+    <!-- Product -->
+    <div class="product-box">
+        <img src="image 23.jpg">
+        <div class="details">
+            <strong>Product</strong><br> Airpad Pro Earband
+        </div>
+        <div class="details">
+            <strong>Date</strong><br> 22 August 2025
+        </div>
+        <div class="details price">
+            $29
+        </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="amount-line">Shipping — Rs.00.0</div>
+    <div class="amount-line">Taxes — Rs.00.0</div>
+    <div class="amount-line">Coupon Discount — $200</div>
+
+    <div class="total">Total — $29</div>
+
+    <button class="track-btn" onclick="track()">Track Order</button>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="logo">
+        <img src="image 64.jpg">
+        <h2>Airnew</h2>
+    </div>
+
+    <div class="column">
+        <b>Customer service</b><br>
+        My Account <br> Checkup <br> FAQ <br> Return
+    </div>
+
+    <div class="column">
+        <b>Company</b><br>
+        About us <br> Blogs <br> Contact us <br> Policy
+    </div>
+
+    <div class="column">
+        <b>Our information</b><br>
+        Privacy <br> Terms & Condition <br> Customer Feedback
+    </div>
+
+    <div class="column">
+        Mobile: 123-456-789 <br>
+        Email: Airnew@gmail.com <br>
+        Address: 12, North city-001 <br>
+        <div class="social">
+            🌐 📘 📸
+        </div>
+    </div>
+
+    <div class="end">
+        © 2025 Airnew, Co. All rights reserved. <br>
+        Terms & Conditions | Privacy Policy
+    </div>
+</footer>
+
+
+<script>
+function downloadInvoice(){
+    alert("Invoice downloading...");
+}
+function track(){
+    alert("Tracking link activated 🚚");
+}
+</script>
+
+</body>
+</html>

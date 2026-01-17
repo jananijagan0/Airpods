@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment – Airnew</title>
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins, sans-serif;
+}
+body{
+    background: #fff;
+}
+header{
+    width: 100%;
+    padding: 18px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+}
+header ul{
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+header ul li a{
+    text-decoration: none;
+    font-size: 14px;
+    color: #000;
+}
+header #search{
+    padding: 6px 12px;
+    width: 220px;
+    border-radius: 5px;
+    border: 1px solid gray;
+}
+
+.payment-container{
+    width: 88%;
+    margin: auto;
+    margin-top: 55px;
+    text-align: center;
+}
+.payment-box{
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 45px;
+    flex-wrap: wrap;
+}
+.payment-box img{
+    width: 230px;
+    border-radius: 10px;
+}
+
+.card{
+    border: 1px solid rgb(153, 153, 153);
+    border-radius: 8px;
+    width: 270px;
+    padding: 18px;
+    text-align: left;
+    background: #fff;
+}
+.card h4{
+    margin-bottom: 13px;
+}
+.card span{
+    font-weight: bold;
+    color: green;
+}
+
+.gpay-box{
+    margin-top: 30px;
+    background: #0d67f9;
+    width: 400px;
+    padding: 32px;
+    border-radius: 12px;
+    color: white;
+    margin-left: auto;
+    margin-right: auto;
+}
+.gpay-box input{
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    margin: 8px 0;
+}
+.gpay-box button{
+    margin-top: 12px;
+    padding: 8px 24px;
+    border: none;
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+}
+.gpay-logo{
+    width: 95px;
+    float: right;
+    margin-top: -75px;
+}
+
+footer{
+    margin-top: 60px;
+    background: #1f70ff;
+    padding: 44px 4%;
+    color: #fff;
+}
+footer .footer-box{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+footer ul{
+    list-style: none;
+}
+footer ul li{
+    margin: 4px 0;
+}
+footer ul li a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 14px;
+}
+footer p{
+    text-align: center;
+    font-size: 12px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div>
+        <img src="https://i.ibb.co/MGkhGKZ/airpod-logo.png" width="60">
+    </div>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Blogs</a></li>
+        <li><a href="#">Contact us</a></li>
+        <li><a href="#">About us</a></li>
+    </ul>
+    <input id="search" type="text" placeholder="Search">
+</header>
+
+<div class="payment-container">
+    <h2>Payment Section</h2>
+
+    <div class="payment-box">
+        <img src="https://i.ibb.co/5sm1tSQ/headphone.jpg">
+
+        <div class="card">
+            <h4>Product</h4>
+            <p>Airpod Pro Earband</p>
+            <br>
+            <h4>Date</h4>
+            <p>22 August 2025</p>
+            <br>
+            <h4>Price</h4>
+            <p><span>$29</span></p>
+        </div>
+
+        <div class="card">
+            <h4>Order Summary</h4>
+            <p>Items : 1</p>
+            <p>Subtotal : $31</p>
+            <p>Shipping : $0.00</p>
+            <p>Taxes : $0.00</p>
+            <p>Coupon Discount : $2.00</p>
+            <br>
+            <h4>Total : <span>$29</span></h4>
+        </div>
+    </div>
+
+    <div class="gpay-box">
+        <label>Name :</label>
+        <input type="text" id="name">
+        <label>Enter UPI ID :</label>
+        <input type="text" id="upi">
+       <a href="track order.html"><button onclick="payNow()">Proceed</button></a>
+        <img class="gpay-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Google_Pay_logo.svg/512px-Google_Pay_logo.svg.png">
+    </div>
+</div>
+
+<footer>
+    <div class="footer-box">
+        <ul>
+            <li><b>Customer Service</b></li>
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Checkup</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Return</a></li>
+        </ul>
+        <ul>
+            <li><b>Company</b></li>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Blogs</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Policy</a></li>
+        </ul>
+        <ul>
+            <li><b>Our Information</b></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms & Condition</a></li>
+            <li><a href="#">Customer Feedback</a></li>
+        </ul>
+        <ul>
+            <li><b>Contact</b></li>
+            <li>Mobile: 123-456-789</li>
+            <li>Email: Airnew@gmail.com</li>
+            <li>Address: 12, North City - 001</li>
+        </ul>
+    </div>
+    <p>© 2025 Airnew Co. All rights reserved.</p>
+</footer>
+
+<script>
+function payNow(){
+    let name = document.getElementById("name").value;
+    let upi = document.getElementById("upi").value;
+    if(name === "" || upi === ""){
+        alert("Please fill all fields!");
+    } else {
+        alert("Payment Successful! Thank you " + name);
+    }
+}
+</script>
+
+</body>
+</html>

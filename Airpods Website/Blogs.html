@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AirPods Blog — Example</title>
+<style>
+  :root{
+    --blue:#2f8fff;
+    --dark:#0f1720;
+    --muted:#6b7280;
+    --container:1100px;
+    --max-width:1100px;
+    --card-radius:6px;
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:#000; /* black border from screenshot */
+    color:#111827;
+  }
+
+  /* center the white "page" on black */
+  .page-wrap{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 10px;
+  }
+
+  .page {
+    width:100%;
+    max-width:var(--max-width);
+    background: #fff;
+    border-radius:4px;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.25);
+    overflow:hidden;
+  }
+
+  /* Header */
+  header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 34px;
+    border-bottom:1px solid #eef2f6;
+  }
+  .brand {
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .logo {
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, #9fe1ff, #005bb5 60%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-weight:700;
+    box-shadow: 0 4px 14px rgba(47,143,255,0.18);
+  }
+  .brand .title {
+    font-weight:700;
+    font-size:18px;
+  }
+
+  nav {
+    display:flex;
+    align-items:center;
+    gap:22px;
+    margin-left:18px;
+  }
+  nav a {
+    text-decoration:none;
+    color:#111827;
+    font-size:15px;
+    padding:6px 4px;
+  }
+  nav a.active {
+    color:var(--blue);
+    border-bottom:2px solid var(--blue);
+    padding-bottom:4px;
+  }
+
+  .header-right {
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+
+  .search {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid #e6e9ef;
+    padding:6px 8px;
+    border-radius:4px;
+  }
+  .search input{
+    border:none;
+    outline:none;
+    min-width:220px;
+    font-size:14px;
+  }
+  .icons {
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .avatar {
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=') center/cover no-repeat;
+    border:2px solid #fff;
+  }
+
+  /* Page content */
+  .container{
+    padding:34px 48px;
+    max-width:var(--container);
+    margin:0 auto;
+  }
+
+  .page-heading{
+    text-align:center;
+    margin-bottom:8px;
+  }
+  .page-heading h1{
+    margin:0;
+    font-size:20px;
+    letter-spacing:0.2px;
+  }
+  .lead {
+    margin:14px auto 36px;
+    text-align:center;
+    max-width:760px;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.6;
+  }
+
+  /* Blog grid */
+  .grid {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:28px 48px;
+    align-items:start;
+    position:relative;
+  }
+
+  .card {
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+
+  .card .img {
+    width:140px;
+    height:110px;
+    background:#f3f6fb;
+    border-radius:6px;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .card img { width:100%; height:100%; object-fit:cover; display:block; }
+
+  .card .meta {
+    flex:1;
+  }
+  .meta h3{
+    margin:0 0 8px 0;
+    font-size:15px;
+    color:#111827;
+  }
+  .meta p{
+    margin:0;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.5;
+  }
+
+  .small-title { font-weight:700; margin-bottom:6px; font-size:13px; color:#111827; }
+
+  /* Centered floating product image */
+  .floating {
+    position: absolute;
+    left:50%;
+    transform: translateX(-50%);
+    top: 330px;
+    width:170px;
+    height:170px;
+    border-radius:34px;
+    background: #fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.07);
+    border: 8px solid #fff;
+  }
+  .floating img { width:110px; height:auto; }
+
+  /* Four small sections (1..4) below the floating image */
+  .bottom-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-top:220px; /* push below floating */
+  }
+
+  /* footer */
+  footer{
+    background: linear-gradient(180deg,var(--blue),#1b7ae6);
+    color:#fff;
+    padding:34px 48px;
+    margin-top:26px;
+  }
+
+  .footer-grid {
+    display:grid;
+    grid-template-columns: 220px 1fr 1fr 260px;
+    gap:14px;
+    align-items:start;
+  }
+  .footer-brand {
+    text-align:center;
+  }
+  .footer-brand .logo {
+    width:80px;height:80px;margin:0 auto 10px;
+  }
+  .footer-grid h4{ margin:0 0 10px; font-size:14px; }
+  .footer-grid ul { list-style:none; padding:0; margin:0; color:#eaf3ff; font-size:13px; line-height:1.9; }
+  .footer-right { text-align:right; font-size:13px; color:#eaf3ff; }
+
+  .legal {
+    text-align:center;
+    margin-top:18px;
+    font-size:12px;
+    color:rgba(255,255,255,0.85);
+  }
+
+  /* Responsive */
+  @media (max-width:980px){
+    .grid{ grid-template-columns:1fr; }
+    .floating { position:static; transform:none; margin:20px auto; top:auto; left:auto; }
+    .bottom-grid{ margin-top:18px; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+    .footer-right { text-align:left; }
+    .search input{ min-width:120px; }
+  }
+  @media (max-width:420px){
+    header{ padding:14px; }
+    .container{ padding:22px; }
+    .logo{ width:56px;height:56px;}
+    .brand .title{ display:none;}
+  }
+
+  /* small visual helpers */
+  .number {
+    font-weight:700;
+    font-size:13px;
+    color:var(--dark);
+    margin-bottom:8px;
+  }
+</style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="page" role="document" aria-label="AirPods blog page">
+      <!-- Header -->
+      <header>
+        <div style="display:flex; align-items:center;">
+          <div class="brand">
+            <div class="logo" aria-hidden="true">A</div>
+            <div>
+              <div class="title">Airnew</div>
+            </div>
+            <nav aria-label="Main navigation" style="margin-left:22px;">
+              <a href="#">Home</a>
+              <a href="#">Products</a>
+              <a href="#">Gallery</a>
+              <a href="#" class="active">Blogs</a>
+              <a href="#">Contact us</a>
+              <a href="#">About us</a>
+            </nav>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="search" role="search" aria-label="Search blog posts">
+            <input id="searchInput" type="search" placeholder="Search" aria-label="Search"/>
+            <button id="searchBtn" title="Search" style="border:none;background:transparent;font-size:14px;cursor:pointer;">🔍</button>
+          </div>
+          <div class="icons" aria-hidden="true">
+            <div style="font-size:20px; opacity:0.8;">♡</div>
+            <div style="font-size:20px; opacity:0.8;">🛒</div>
+          </div>
+          <div class="avatar" title="User profile"></div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="container" id="main">
+        <div class="page-heading">
+          <h1>AirPods Blog</h1>
+        </div>
+        <p class="lead">
+          <strong>Welcome to the AirPods Blog</strong> — your destination for the latest updates, tips, and stories about AirPods, music, and wireless audio technology. Stay connected with guides, comparisons, and lifestyle articles designed for music lovers and tech enthusiasts.
+        </p>
+
+        <!-- Two column grid -->
+        <section class="grid" aria-label="Blog overview">
+          <article class="card">
+            <div class="img"><img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=800&auto=format&fit=crop" alt="person using headphones"></div>
+            <div class="meta">
+              <div class="small-title">1. AirPods Buying Guide:</div>
+              <h3>Which Model Is Right for You?</h3>
+              <p>Compare AirPods, AirPods Pro, and AirPods Max to find the perfect fit for your lifestyle.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="img"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=800&auto=format&fit=crop" alt="headphones & desk"></div>
+            <div class="meta">
+              <div class="small-title">2. Tips & Tricks:</div>
+              <h3>Get the Best Sound from Your AirPods</h3>
+              <p>Discover hidden features, sound settings, and hacks to maximize your AirPods experience.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="img"><img src="image 68.jpg" alt="airpods close"></div>
+            <div class="meta">
+              <div class="small-title">3. AirPods Pro Noise Cancellation:</div>
+              <h3>Is It Worth It?</h3>
+              <p>A deep dive into how Active Noise Cancellation works and when it makes the biggest difference.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="img"><img src="image 70.jpg" alt="comparison"></div>
+            <div class="meta">
+              <div class="small-title">4. AirPods vs. Other Wireless Earbuds:</div>
+              <h3>The Honest Comparison</h3>
+              <p>See how AirPods stack up against competitors in sound quality, design, and battery life.</p>
+            </div>
+          </article>
+
+          <!-- floating centered product -->
+          <div class="floating" aria-hidden="true">
+            <img src="image 23.jpg" alt="AirPods product" />
+          </div>
+        </section>
+
+        <!-- optional bottom small summary list for mobile/desktop -->
+        <section class="bottom-grid" aria-label="More info">
+          <div>
+            <div class="number">1.</div>
+            <h4>AirPods Buying Guide</h4>
+            <p style="color:var(--muted);font-size:13px;">Compare models, features and prices to pick one suited to your needs.</p>
+          </div>
+          <div>
+            <div class="number">2.</div>
+            <h4>Best Sound Tips</h4>
+            <p style="color:var(--muted);font-size:13px;">Discover settings and tips to improve audio quality.</p>
+          </div>
+          <div>
+            <div class="number">3.</div>
+            <h4>Noise Cancellation</h4>
+            <p style="color:var(--muted);font-size:13px;">Explore when ANC matters and what to expect.</p>
+          </div>
+          <div>
+            <div class="number">4.</div>
+            <h4>Comparison</h4>
+            <p style="color:var(--muted);font-size:13px;">Honest comparisons on design, battery life, and price.</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo"></div>
+            <div style="font-weight:700;margin-top:6px;">Airnew</div>
+          </div>
+
+          <div>
+            <h4>Customer service</h4>
+            <ul>
+              <li>My Account</li>
+              <li>Checkup</li>
+              <li>FAQ</li>
+              <li>Return</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li>About us</li>
+              <li>Blogs</li>
+              <li>Contact us</li>
+              <li>Policy</li>
+            </ul>
+          </div>
+
+          <div class="footer-right">
+            <div style="font-weight:700;">Mobile: 123-456-789</div>
+            <div style="margin-top:8px;">Email: Airnew@gmail.com</div>
+            <div style="margin-top:8px;">Address: 12, north city-001</div>
+          </div>
+        </div>
+
+        <div class="legal">© 2025 airnew.co. All rights reserved. &nbsp;&nbsp; Terms & Conditions | Privacy Policy</div>
+      </footer>
+    </div>
+  </div>
+
+<script>
+  // Basic search interaction (filters headings on the page)
+  (function(){
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+
+    function doSearch(){
+      const q = searchInput.value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.grid .card .meta');
+      if(!q){ // reset: show all
+        cards.forEach(m => m.parentElement.style.display = '');
+        return;
+      }
+      cards.forEach(meta=>{
+        const text = (meta.innerText || '').toLowerCase();
+        const show = text.indexOf(q) !== -1;
+        meta.parentElement.style.display = show ? '' : 'none';
+      });
+    }
+
+    searchBtn.addEventListener('click', doSearch);
+    searchInput.addEventListener('keydown', function(e){
+      if(e.key === 'Enter') doSearch();
+    });
+  })();
+</script>
+</body>
+</html>
